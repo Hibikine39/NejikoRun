@@ -1,9 +1,21 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class NejikoHit : MonoBehaviour
 {
-    void OnCollisionEnter(Collision collision)
+    [SerializeField]
+    private NejikoData nejikoData;
+
+    [SerializeField]
+    private Image[] lifeImages;
+
+    private void Start()
     {
-        Debug.Log("“G‚É“–‚½‚Á‚½");
+        nejikoData.Initialize();
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        nejikoData.NejikoDamage();
+        Debug.Log("$‚Ë‚¶‚±‚ÌŽc‚èHP:{nejikoData.GetNejikoLife()}");
+        lifeImages[nejikoData.GetNejikoLife()].gameObject.SetActive(false);
     }
 }

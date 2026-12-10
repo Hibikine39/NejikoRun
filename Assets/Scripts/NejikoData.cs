@@ -1,8 +1,15 @@
 using UnityEngine;
 
-public class NejikoData : MonoBehaviour
+[CreateAssetMenu(fileName = "NejikoData", menuName = "ScriptableObjects/NejikoData")]
+public class NejikoData : ScriptableObject
 {
+    public void Initialize()
+    {
+        nejikoLife = 3;
+    }
     private int nejikoLife = 3;
+
+    public int GetNejikoLife() { return nejikoLife; }
     public void NejikoDamage()
     {
         nejikoLife--;
