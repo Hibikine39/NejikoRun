@@ -6,6 +6,7 @@ public class NejikoData : ScriptableObject
     public void Initialize()
     {
         nejikoLife = 3;
+        IsMoveStop = false;
     }
     private int nejikoLife = 3;
 
@@ -24,5 +25,11 @@ public class NejikoData : ScriptableObject
     public float moveSpead = 1f;
     public float jumpPower = 5f;
     public float jumpDuration = 1f;
+    public int score = 0;
+    public void ScoreReset()
+    {
+        score = 0;
+    }
 
+    public bool IsMoveStop = false;
 }

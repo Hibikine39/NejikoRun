@@ -17,6 +17,9 @@ public class NejikoMove : MonoBehaviour
     // bool : 0か1 trueかfalseか 2種類の状態のどちらを持つ変数
     private bool isLeftMove = false;
 
+    [SerializeField]
+    private NejikoData nejikoData;
+
     // ジャンプの力
     [SerializeField]private float jumpPower = 5.0f;
     // ジャンプ開始からの経過時間
@@ -31,6 +34,12 @@ public class NejikoMove : MonoBehaviour
     // データ型 = void(戻り値が無い時のメソッドのデータ型)
     void Update()
     {
+        if(nejikoData.IsMoveStop == true)
+        {
+            Debug.Log("停止中");
+            return;
+        }
+
         // 1mをmoveSpeed秒で移動するための移動量を計算
         float movePower = Time.deltaTime * moveSpeed;
         /*
